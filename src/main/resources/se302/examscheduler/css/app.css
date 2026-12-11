@@ -1,0 +1,213 @@
+/* Exam Scheduler styles */
+
+.root {
+    -fx-font-size: 13px;
+    -fx-accent: #2563eb;
+    -fx-focus-color: #2563eb;
+    -fx-faint-focus-color: #2563eb22;
+}
+
+/* buttons */
+
+.button.primary {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4;
+}
+
+.button.primary:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.button.primary:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* tabs */
+
+.main-tabs > .tab-header-area > .headers-region > .tab {
+    -fx-padding: 6 18 6 18;
+}
+
+.main-tabs > .tab-header-area > .headers-region > .tab > .tab-container > .tab-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* common */
+
+.status-bar {
+    -fx-background-color: #f1f5f9;
+    -fx-border-color: #cbd5e1 transparent transparent transparent;
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.hint {
+    -fx-text-fill: #64748b;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 6;
+}
+
+.placeholder {
+    -fx-font-size: 15px;
+    -fx-text-fill: #64748b;
+    -fx-line-spacing: 4;
+}
+
+/* the message of an empty table continues on the next line when the table is narrow */
+.table-view .placeholder .label,
+.list-view .placeholder .label {
+    -fx-wrap-text: true;
+    -fx-text-alignment: center;
+    -fx-padding: 0 12 0 12;
+}
+
+.numeric-column {
+    -fx-alignment: CENTER-RIGHT;
+}
+
+/* result banners */
+
+.banner {
+    -fx-border-color: transparent transparent #cbd5e1 transparent;
+}
+
+.banner-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.banner-success {
+    -fx-background-color: #dcfce7;
+}
+
+.banner-success .label {
+    -fx-text-fill: #14532d;
+}
+
+.banner-error {
+    -fx-background-color: #fee2e2;
+}
+
+.banner-error .label {
+    -fx-text-fill: #7f1d1d;
+}
+
+.banner-error .button .label,
+.banner-warning .button .label {
+    -fx-text-fill: -fx-text-base-color;
+}
+
+.banner-error .button.primary .label {
+    -fx-text-fill: white;
+}
+
+.banner-warning {
+    -fx-background-color: #fef9c3;
+}
+
+.banner-warning .label {
+    -fx-text-fill: #713f12;
+}
+
+/* day view (timetable grid) */
+
+.day-scroll {
+    -fx-background-color: transparent;
+}
+
+.grid-header {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 10 8 10;
+    -fx-background-radius: 4;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+}
+
+.grid-day {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #1e293b;
+    -fx-font-weight: bold;
+    -fx-padding: 8 10 8 10;
+    -fx-background-radius: 4;
+}
+
+.grid-cell {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 5;
+}
+
+.grid-cell-empty {
+    -fx-background-color: #f8fafc;
+}
+
+.exam-card {
+    -fx-background-color: #dbeafe;
+    -fx-border-color: #93c5fd;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 5 8 5 8;
+    -fx-cursor: hand;
+}
+
+.exam-card:hover {
+    -fx-background-color: #bfdbfe;
+}
+
+.exam-course {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a8a;
+}
+
+.exam-detail {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #334155;
+}
+
+/* help window */
+
+.help-page {
+    -fx-background-color: white;
+}
+
+.help-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+    -fx-padding: 0 0 6 0;
+}
+
+.help-heading {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a8a;
+    -fx-padding: 10 0 0 0;
+}
+
+.help-bullet {
+    -fx-padding: 0 0 0 10;
+}
+
+.help-code {
+    -fx-font-family: "Consolas", "Menlo", "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 4;
+    -fx-padding: 8 10 8 10;
+}
