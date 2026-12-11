@@ -1,0 +1,177 @@
+== Quick start
+Exam Scheduler builds the exam schedule of an exam interval from two things: the classrooms with their capacities, and the attendance lists (which students are registered to which course).
+
+# Three steps
+- 1 Data: choose File > Import Folder and select the folder that contains your data files. The program recognises each file by its content. (File > Load Sample Data loads the example data delivered with the program.)
+- 2 Settings: enter the number of days of the exam interval and the number of exam slots per day.
+- 3 Schedule: press Generate Schedule (F5). The schedule appears on the Schedule tab.
+
+# After that
+- Look at the schedule by day, by course, by classroom or by student.
+- Use File > Export Schedule to save the schedule as CSV files that open in Excel.
+- If the data changes, edit it on the Data tab or import the corrected file again, then press Generate Schedule again.
+
+# Keyboard shortcuts
+- F1 opens this manual, F5 generates the schedule, F6 validates the schedule.
+- Ctrl+O imports a folder, Ctrl+Shift+O imports files, Ctrl+S saves the data files, Ctrl+E exports the schedule.
+- You can also drag files or a folder from Windows Explorer and drop them on the window.
+
+== Importing data
+# What is needed
+- Mandatory: the classroom file and the attendance list file. The scheduler cannot work without them.
+- Optional: the course list and the student list. Courses and students are also created automatically from the attendance lists.
+
+# Ways to import
+- File > Import Folder: imports every .csv and .txt file of a folder. This is the easiest way.
+- File > Import Files: choose one or more files; the kind of each file is detected automatically.
+- File > Import Single File As: use this when a file is not recognised and you want to say yourself what it contains.
+- Drag and drop: drop files or a folder on the window.
+
+# Importing again
+Importing a file replaces the corresponding part of the data: importing a new classroom file replaces all classrooms, importing a new attendance file replaces all attendance lists. So to correct something you can edit the file and simply import it again.
+
+# Warnings
+The import never stops because of a bad line. Lines that cannot be understood are skipped and listed in a warning window with their line numbers, so that you can correct the file.
+
+== File formats
+All files are plain text files (.csv or .txt). The first line may be a title line; it is ignored. Empty lines are ignored. The separator may be a semicolon, a comma or a tab.
+
+# Classrooms and capacities
+One classroom per line: the name, a separator, the number of seats.
+    ALL OF THE CLASSROOMS; AND THEIR CAPACITIES IN THE SYSTEM
+    Classroom_01;40
+    Classroom_02;40
+
+# Attendance lists
+For every course: a line with the course code, then a line with the student IDs in square brackets, then an empty line.
+    CourseCode_01
+    ['Std_ID_170', 'Std_ID_077', 'Std_ID_097']
+
+    CourseCode_02
+    ['Std_ID_238', 'Std_ID_132']
+A one-line form is accepted too:
+    CourseCode_03;Std_ID_001;Std_ID_002;Std_ID_003
+
+# Course list
+One course code per line.
+    ALL OF THE COURSES IN THE SYSTEM
+    CourseCode_01
+    CourseCode_02
+
+# Student list
+One student ID per line.
+    ALL OF THE STUDENTS IN THE SYSTEM
+    Std_ID_001
+    Std_ID_002
+
+# Rules for names
+Course codes and student IDs must not contain spaces, commas or semicolons.
+
+== Editing data
+You do not have to type the data in by hand, but you can correct it inside the program on the Data tab.
+
+# Courses and attendance lists
+- Add Course creates an empty course; Rename and Delete work on the selected course.
+- Select a course to see its attendance list on the right.
+- Add Students adds one or more student IDs (separated by commas) to the selected course. Unknown students are created.
+- Remove Selected takes the selected students off the attendance list. Hold Ctrl or Shift to select several.
+
+# Classrooms
+- Add Classroom, Edit and Delete. Double-click a classroom to edit its name or capacity.
+
+# Students
+- Add Student creates students; Delete removes the selected students from the system and from every attendance list.
+- The filter box searches by student ID or by course code.
+
+# Saving your changes
+File > Save Data Files writes the current data into a folder, in the same format as the import files. Import that folder later to continue with the edited data.
+
+After any change the Schedule tab shows a yellow note: the schedule is out of date and should be generated again.
+
+== Settings
+# Exam interval
+- Number of days: how many days the exam interval has.
+- Exam slots per day: how many exams can take place one after the other on a day.
+
+# Calendar and times
+These values are only used for the labels of the schedule; they do not change which exams fit.
+- First day of the exams: optional. When it is set, the schedule shows real dates instead of only "Day 1, Day 2".
+- Skip Saturdays and Sundays: weekend days are left out of the interval.
+- First exam starts at, Exam duration and Break between slots: the clock times of the slots are calculated from these.
+
+# Optimisation
+- Spread exams evenly over the interval: every day gets a similar number of exams.
+- Finish in the minimum number of days: the exams are packed into as few days as possible and the last days stay free.
+- Crowded days at the beginning / at the end: the days with the most exam-takers come first or last.
+- Use as few classrooms as possible: each exam gets the smallest classroom that fits.
+- Balance classroom usage: the exams are distributed over all classrooms.
+
+The settings are remembered the next time the program starts.
+
+== Rules and constraints
+Every schedule produced by the program respects these rules. They cannot be switched off.
+
+# Rules for students
+- A student never has two exams at the same time.
+- A student never has exams in two consecutive slots of a day. There is always at least one free slot in between. The last slot of a day and the first slot of the next day do not count as consecutive.
+- A student never has more than 2 exams on the same day.
+
+# Rules for classrooms
+- A classroom hosts only one exam in a slot.
+- A classroom never gets more students than it has seats.
+- A course with more students than the largest free classroom is split over several classrooms. The By Course view shows which student sits in which classroom.
+
+# Checking a schedule
+Schedule > Validate Schedule (F6) checks the current schedule against all rules again, independently of the scheduler, and lists every problem it finds.
+
+== When there is no solution
+Sometimes the exams do not fit into the interval. Example: with the sample data, 5 days of 4 slots are not enough, because all 20 courses share students with each other; each exam needs its own slot with a free slot in between, so only 2 exams fit into a day and 10 days are needed.
+
+# What the program does
+- It never breaks a rule to make the exams fit.
+- It tells you that there is no solution and, when it can, why.
+- It shows a partial schedule with as many exams as possible and lists the courses that are missing.
+- It proposes the smallest number of days (and, when possible, of slots per day) with which all exams fit.
+
+# What you can do
+- Press "Extend to N days and generate again" on the red banner. This is the recommended way.
+- Or press "Use N slots per day and generate again", when longer days are acceptable.
+- Or change the interval yourself on the Settings tab.
+- If a course has more students than all classrooms together, add classrooms or raise capacities on the Data tab.
+
+== Viewing the schedule
+The Schedule tab has four views.
+
+# By Day
+A timetable with one row per day and one column per slot. Each card is an exam: course, classroom(s), number of students. Click a card to see the students of that exam.
+
+# By Course
+One line per course with its day, slot, time and classroom(s). Select a course to see the seating: which student sits in which classroom. Courses that could not be scheduled are marked "(not scheduled)".
+
+# By Classroom
+Choose a classroom on the left to see all exams that take place in it, in time order. The number in brackets is the number of exams in that classroom.
+
+# By Student
+Choose a student on the left, or type part of the ID into the search box, to see the personal exam schedule with day, time, course and classroom.
+
+Click a column title to sort a table by that column.
+
+== Exporting
+# Schedule
+File > Export Schedule saves four CSV files into a folder you choose:
+- schedule_by_day.csv - all exams in time order
+- schedule_by_course.csv - one line per course
+- schedule_by_classroom.csv - the exams of every classroom
+- schedule_by_student.csv - the personal schedule of every student
+The files use a semicolon as separator and open directly in Excel.
+
+# Data
+File > Save Data Files saves the classrooms, courses, students and attendance lists in the import format.
+
+== About
+Exam Scheduler 1.0.0
+
+Desktop application for the Student Affairs office. It runs on Windows (and on macOS and Linux) and needs no internet connection and no database: all data comes from the files you import.
+
+SE 302 - Principles of Software Engineering, term project.
+Team: Serkan, Pelin, Sude, Zeynep, Duru.
