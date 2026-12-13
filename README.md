@@ -4,50 +4,97 @@ SE 302 term project – a desktop application for the Student Affairs office tha
 exam schedule of an exam interval from the classroom list and the attendance lists.
 
 Team: Serkan, Pelin, Sude, Zeynep, Duru.
+Requirements: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md).
 
-Status: in development.
+## What it does
 
-## Goal
+1. **Import** the data files (a whole folder at once, single files, or drag and drop). The kind of each file is recognised from its content.
+2. **Edit** the data if needed: add / rename / delete courses, classrooms, students, attendance lists.
+3. **Choose** the number of days and exam slots per day.
+4. **Generate** the schedule. Rules that always hold:
+   - no student has two exams at the same time,
+   - no student has exams in two consecutive slots,
+   - no student has more than 2 exams a day,
+   - a classroom hosts one exam per slot and never exceeds its capacity (large courses are split over classrooms).
+5. **View** the schedule by day, by course, by classroom and by student; **export** it as CSV.
 
-Student Affairs gives the program the classrooms with their capacities and the attendance
-list of every course. The program places every exam into a day and a time slot so that
-
-- no student has two exams at the same time,
-- no student has exams in two consecutive slots,
-- no student has more than 2 exams a day,
-- a classroom hosts one exam per slot and never exceeds its capacity.
-
-The schedule can then be viewed by day, by course, by classroom and by student, and exported.
+If the exams do not fit, the program says so, explains why, shows the best partial schedule
+and proposes the smallest interval that works – it never breaks a rule.
 
 ## Requirements
 
 - JDK 17 or newer
 - Maven 3.8 or newer (downloads JavaFX 21 and JUnit 5 on the first build)
 
-## Build and test
+## Run
+
+```bash
+mvn javafx:run
+```
+
+or build the runnable jar and start it:
+
+```bash
+mvn package
+```
+
+```bash
+java -jar target/exam-scheduler-1.0.0.jar
+```
+
+The jar contains the JavaFX libraries of the operating system it was **built on**, so build
+it on Windows to get the Windows version.
+
+Try it with `File ▸ Load Sample Data`, or import the `sample-data` folder.
+
+## Tests
 
 ```bash
 mvn test
 ```
 
-## Sample data
+The unit tests cover the importer, data repository, scheduler (including random data sets), validator,
+exporter, settings, help content.
 
-`sample-data/` holds the four files given with the project description: classrooms and
-capacities, courses, students and attendance lists.
+## Windows installer (optional)
 
-## Planned structure
+On a Windows machine with JDK 17+ and the WiX Toolset installed:
+
+```bash
+jpackage --name "Exam Scheduler" --input target --main-jar exam-scheduler-1.0.0.jar --main-class se302.examscheduler.Launcher --type exe --win-menu --win-shortcut
+```
+
+## Screenshots
+
+| Data | No solution | Schedule by day |
+|---|---|---|
+| ![data](docs/screenshots/1_data.png) | ![no solution](docs/screenshots/3_no_solution.png) | ![by day](docs/screenshots/4_schedule_by_day.png) |
+
+## Project structure
 
 ```
 src/main/java/se302/examscheduler/
-  model/        classrooms, courses, schedule, settings
-  io/           CSV import and export
-  scheduler/    the scheduling engine (no UI code)
-  validation/   independent check of a finished schedule
-  ui/           JavaFX screens
-src/test/java/  unit tests
+  Launcher, MainApp          start-up
+  model/                     classrooms, courses, data repository, schedule, settings
+  io/                        CSV import, data export, schedule export
+  scheduler/                 the scheduling engine (no UI code)
+  validation/                independent check of a finished schedule
+  ui/                        main window, shared state, dialogs
+  ui/data/                   Data tab (create / edit / remove)
+  ui/settings/               Settings tab, saved preferences
+  ui/schedule/               Schedule tab with the four views
+  ui/help/                   user manual window
+src/main/resources/          style sheet, user manual text
+src/test/java/               unit tests
+sample-data/                 the sample files given with the project
+docs/                        requirements, screenshots
 ```
 
-## How we work
+## How the scheduler works
 
-Every task gets its own branch and a pull request to `main`; a pull request is merged after
-a teammate has reviewed it.
+- Courses that share a student are connected in a **conflict graph**; connected courses may not be in the same or in neighbouring slots.
+- Courses are placed one by one, **most constrained first** (fewest feasible slots left, then most conflicts) – the greedy idea of DSatur graph colouring.
+- The slot tried first depends on the chosen goal (emptiest day first to spread the exams, earliest day first to finish early).
+- When a course has no feasible slot the search **backtracks**; if a node limit is reached it restarts with a random order until the time budget (3 s) is used.
+- Classrooms are assigned per slot: the smallest classroom that fits, or several classrooms for a large course.
+- Before searching, two lower bounds on the number of days are computed (busiest student; largest group of pairwise conflicting courses). If the interval is shorter, "no solution" is reported immediately with the reason.
