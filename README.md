@@ -4,7 +4,7 @@ SE 302 term project – a desktop application for the Student Affairs office tha
 exam schedule of an exam interval from the classroom list and the attendance lists.
 
 Team: Serkan, Pelin, Sude, Zeynep, Duru.
-Requirements: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md).
+Requirements: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) · User Manual: [docs/USER_MANUAL.html](docs/USER_MANUAL.html).
 
 ## What it does
 
@@ -24,6 +24,8 @@ and proposes the smallest interval that works – it never breaks a rule.
 ## Download and install
 
 No Java or other software is needed: every setup file contains its own Java runtime.
+The setup also installs the documentation in a **Documentation** folder next to the program:
+the User Manual (`User Manual.html`, opens in any web browser), the requirements and this README.
 
 Open the [latest release](https://github.com/SerkanAtakk/exam-scheduler/releases/latest) and download the file for your computer:
 
@@ -84,8 +86,8 @@ exporter, settings, help content.
 ## Setup files
 
 The setup files of a release are built by GitHub: **Actions ▸ Release ▸ Run workflow** builds
-the Windows `.exe` and both macOS `.dmg` files, checks that each one installs and starts, and
-publishes them as a GitHub Release.
+the Windows `.exe` and both macOS `.dmg` files with the documentation inside, checks that each one
+installs and starts, and publishes them as a GitHub Release together with the source code.
 
 To build the Windows setup file by hand, on a Windows machine with JDK 17+ and the WiX Toolset 3 installed:
 
