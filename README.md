@@ -90,10 +90,14 @@ the Windows `.exe` and both macOS `.dmg` files with the documentation inside, ch
 installs and starts, and publishes them as a GitHub Release together with the source code.
 
 To build the Windows setup file by hand, on a Windows machine with JDK 17+ and the WiX Toolset 3 installed:
+run `mvn package`, copy `target/exam-scheduler-1.0.0.jar` into an empty `dist` folder, put the documentation
+into a `Documentation` folder (as the workflow does), then:
 
 ```bash
-jpackage --name "Exam Scheduler" --input target --main-jar exam-scheduler-1.0.0.jar --main-class se302.examscheduler.Launcher --type exe --win-menu --win-shortcut
+jpackage --name "Exam Scheduler" --app-version 1.0.0 --input dist --main-jar exam-scheduler-1.0.0.jar --main-class se302.examscheduler.Launcher --app-content Documentation --type exe --win-menu --win-shortcut --win-dir-chooser
 ```
+
+Every step, including the macOS `.dmg` files, is in [.github/workflows/main.yml](.github/workflows/main.yml).
 
 ## Screenshots
 
@@ -118,14 +122,16 @@ src/main/java/se302/examscheduler/
 src/main/resources/          style sheet, user manual text
 src/test/java/               unit tests
 sample-data/                 the sample files given with the project
-docs/                        requirements, screenshots
+docs/                        requirements, user manual (HTML), screenshots
+.github/workflows/main.yml   release workflow: builds the Windows and macOS setup files
 ```
 
 ## How the scheduler works
 
 - Courses that share a student are connected in a **conflict graph**; connected courses may not be in the same or in neighbouring slots.
 - Courses are placed one by one, **most constrained first** (fewest feasible slots left, then most conflicts) – the greedy idea of DSatur graph colouring.
-- The slot tried first depends on the chosen goal (emptiest day first to spread the exams, earliest day first to finish early).
+- The slot tried first depends on the chosen goal: emptiest day first to spread the exams evenly, or earliest day first to finish in as few days as possible.
+- For *crowded days first / last* the finished schedule's days are reordered so that the days with the most exam-takers come at the beginning or at the end of the interval.
 - When a course has no feasible slot the search **backtracks**; if a node limit is reached it restarts with a random order until the time budget (3 s) is used.
 - Classrooms are assigned per slot: the smallest classroom that fits, or several classrooms for a large course.
 - Before searching, two lower bounds on the number of days are computed (busiest student; largest group of pairwise conflicting courses). If the interval is shorter, "no solution" is reported immediately with the reason.
