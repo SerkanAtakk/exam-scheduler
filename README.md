@@ -21,12 +21,37 @@ Requirements: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md).
 If the exams do not fit, the program says so, explains why, shows the best partial schedule
 and proposes the smallest interval that works – it never breaks a rule.
 
-## Requirements
+## Download and install
+
+No Java or other software is needed: every setup file contains its own Java runtime.
+
+Open the [latest release](https://github.com/SerkanAtakk/exam-scheduler/releases/latest) and download the file for your computer:
+
+| Computer | File |
+|---|---|
+| Windows 10 / 11 | `Exam-Scheduler-1.0.0-Windows.exe` |
+| Mac with an Apple chip (M1, M2, M3, M4) | `Exam-Scheduler-1.0.0-Mac-Apple-Silicon.dmg` |
+| Mac with an Intel chip | `Exam-Scheduler-1.0.0-Mac-Intel.dmg` |
+
+To see which chip a Mac has: Apple menu ▸ About This Mac.
+
+**Windows:** double-click the `.exe` and follow the steps. The setup file is not code-signed, so
+Windows SmartScreen may show "Windows protected your PC": click **More info ▸ Run anyway**.
+Start the program from the Start menu or the desktop shortcut.
+
+**macOS:** open the `.dmg` and drag **Exam Scheduler** into **Applications**. The app is not
+signed by Apple, so the first start is blocked with "Exam Scheduler Not Opened": click **Done**,
+open **System Settings ▸ Privacy & Security**, scroll down, click **Open Anyway** next to
+"Exam Scheduler" and confirm. From then on it opens normally.
+
+## Build from source
+
+### Requirements
 
 - JDK 17 or newer
 - Maven 3.8 or newer (downloads JavaFX 21 and JUnit 5 on the first build)
 
-## Run
+### Run
 
 ```bash
 mvn javafx:run
@@ -56,9 +81,13 @@ mvn test
 The unit tests cover the importer, data repository, scheduler (including random data sets), validator,
 exporter, settings, help content.
 
-## Windows installer (optional)
+## Setup files
 
-On a Windows machine with JDK 17+ and the WiX Toolset installed:
+The setup files of a release are built by GitHub: **Actions ▸ Release ▸ Run workflow** builds
+the Windows `.exe` and both macOS `.dmg` files, checks that each one installs and starts, and
+publishes them as a GitHub Release.
+
+To build the Windows setup file by hand, on a Windows machine with JDK 17+ and the WiX Toolset 3 installed:
 
 ```bash
 jpackage --name "Exam Scheduler" --input target --main-jar exam-scheduler-1.0.0.jar --main-class se302.examscheduler.Launcher --type exe --win-menu --win-shortcut
