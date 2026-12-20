@@ -1,6 +1,8 @@
 # Builds the setup files for Windows and macOS and attaches them to a GitHub Release.
 # Start it by hand: Actions > Release > Run workflow.
-# Each setup file contains its own Java runtime, so nothing else has to be installed.
+# Each setup file contains its own Java runtime, so nothing else has to be installed,
+# and installs the documentation (user manual, requirements, README) next to the program.
+# Running it again replaces the release, so the release always matches the latest main.
 name: Release
 
 on:
@@ -43,9 +45,13 @@ jobs:
       - name: Build the setup file
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force dist, out | Out-Null
+          New-Item -ItemType Directory -Force dist, out, Documentation | Out-Null
           Copy-Item "target/$env:MAIN_JAR" dist/
-          jpackage --name "$env:APP_NAME" --app-version $env:APP_VERSION --input dist --main-jar $env:MAIN_JAR --main-class $env:MAIN_CLASS --type exe --win-menu --win-shortcut --win-dir-chooser --dest out
+          Copy-Item docs/USER_MANUAL.html "Documentation/User Manual.html"
+          Copy-Item docs/REQUIREMENTS.md Documentation/Requirements.md
+          Copy-Item README.md Documentation/README.md
+          Copy-Item docs/screenshots Documentation/screenshots -Recurse
+          jpackage --name "$env:APP_NAME" --app-version $env:APP_VERSION --input dist --main-jar $env:MAIN_JAR --main-class $env:MAIN_CLASS --app-content Documentation --type exe --win-menu --win-shortcut --win-dir-chooser --dest out
           if ($LASTEXITCODE -ne 0) { throw "jpackage failed" }
           $setup = Get-ChildItem out/*.exe | Select-Object -First 1
           Move-Item $setup.FullName "out/Exam-Scheduler-$env:APP_VERSION-Windows.exe"
@@ -57,7 +63,11 @@ jobs:
           $setup = (Get-ChildItem out/*.exe | Select-Object -First 1).FullName
           $p = Start-Process $setup -ArgumentList "/qn" -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "installer exit code $($p.ExitCode)" }
-          $exe = "C:\Program Files\$env:APP_NAME\$env:APP_NAME.exe"
+          $dir = "C:\Program Files\$env:APP_NAME"
+          Get-ChildItem $dir -Recurse -Depth 1 | Select-Object FullName
+          if (-not (Test-Path "$dir\Documentation\User Manual.html")) { throw "the documentation was not installed" }
+          "the documentation is installed"
+          $exe = "$dir\$env:APP_NAME.exe"
           $app = Start-Process $exe -PassThru
           Start-Sleep -Seconds 20
           if ($app.HasExited) { throw "the program closed with exit code $($app.ExitCode)" }
@@ -93,15 +103,23 @@ jobs:
 
       - name: Build the disk image
         run: |
-          mkdir -p dist out
+          mkdir -p dist out Documentation
           cp "target/$MAIN_JAR" dist/
-          jpackage --name "$APP_NAME" --app-version "$APP_VERSION" --input dist --main-jar "$MAIN_JAR" --main-class "$MAIN_CLASS" --type dmg --dest out
+          cp docs/USER_MANUAL.html "Documentation/User Manual.html"
+          cp docs/REQUIREMENTS.md Documentation/Requirements.md
+          cp README.md Documentation/README.md
+          cp -R docs/screenshots Documentation/screenshots
+          jpackage --name "$APP_NAME" --app-version "$APP_VERSION" --input dist --main-jar "$MAIN_JAR" --main-class "$MAIN_CLASS" --app-content Documentation --mac-dmg-content Documentation --type dmg --dest out
           mv out/*.dmg "out/Exam-Scheduler-$APP_VERSION-${{ matrix.label }}.dmg"
           ls -l out
 
       - name: Open the disk image and start the program
         run: |
           hdiutil attach out/*.dmg -mountpoint /Volumes/ExamScheduler -nobrowse
+          ls -la /Volumes/ExamScheduler "/Volumes/ExamScheduler/$APP_NAME.app/Contents"
+          test -f "/Volumes/ExamScheduler/Documentation/User Manual.html"
+          test -f "/Volumes/ExamScheduler/$APP_NAME.app/Contents/Documentation/User Manual.html"
+          echo "the documentation is included"
           "/Volumes/ExamScheduler/$APP_NAME.app/Contents/MacOS/$APP_NAME" &
           pid=$!
           sleep 20
@@ -138,9 +156,10 @@ jobs:
           - Mac with an M1/M2/M3/M4 chip: Exam-Scheduler-$APP_VERSION-Mac-Apple-Silicon.dmg
           - Mac with an Intel chip: Exam-Scheduler-$APP_VERSION-Mac-Intel.dmg
 
+          The setup file also installs the documentation (User Manual, Requirements, README) in the Documentation folder of the program.
+          The source code of this release is in the Source code (zip) file below.
           See the README for the first-start steps on each system."
           if gh release view "v$APP_VERSION" >/dev/null 2>&1; then
-            gh release upload "v$APP_VERSION" files/* --clobber
-          else
-            gh release create "v$APP_VERSION" files/* --target "$GITHUB_SHA" --title "$APP_NAME $APP_VERSION" --notes "$notes"
+            gh release delete "v$APP_VERSION" --yes --cleanup-tag
           fi
+          gh release create "v$APP_VERSION" files/* --target "$GITHUB_SHA" --title "$APP_NAME $APP_VERSION" --notes "$notes"

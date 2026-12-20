@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Exam Scheduler – User Manual</title>
+<style>
+body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;max-width:860px;margin:2em auto;padding:0 1em;line-height:1.5;color:#222}
+h1{border-bottom:2px solid #2b5797;padding-bottom:.3em}h2{color:#2b5797;margin-top:2em;border-bottom:1px solid #ddd}
+pre{background:#f4f4f4;padding:.6em 1em;border-radius:4px;overflow-x:auto}
+img{max-width:100%;border:1px solid #ccc;border-radius:4px}figure{margin:1.5em 0}figcaption{color:#555;font-size:.9em}
+nav li{margin:.2em 0}
+</style></head><body>
+<h1>Exam Scheduler – User Manual</h1>
+<p>Version 1.0.0 · SE 302 term project · Team: Serkan, Pelin, Sude, Zeynep, Duru</p>
+<p>The same manual is available inside the program: <b>Help ▸ User Manual</b> or <b>F1</b>.</p>
+<nav><h2>Contents</h2><ol>
+<li><a href="#quick-start">Quick start</a></li>
+<li><a href="#importing-data">Importing data</a></li>
+<li><a href="#file-formats">File formats</a></li>
+<li><a href="#editing-data">Editing data</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#rules-and-constraints">Rules and constraints</a></li>
+<li><a href="#when-there-is-no-solution">When there is no solution</a></li>
+<li><a href="#viewing-the-schedule">Viewing the schedule</a></li>
+<li><a href="#exporting">Exporting</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#screenshots">Screenshots</a></li></ol></nav>
+<h2 id="quick-start">Quick start</h2>
+<p>Exam Scheduler builds the exam schedule of an exam interval from two things: the classrooms with their capacities, and the attendance lists (which students are registered to which course).</p>
+<h3>Three steps</h3>
+<ul>
+<li>1 Data: choose File &gt; Import Folder and select the folder that contains your data files. The program recognises each file by its content. (File &gt; Load Sample Data loads the example data delivered with the program.)</li>
+<li>2 Settings: enter the number of days of the exam interval and the number of exam slots per day.</li>
+<li>3 Schedule: press Generate Schedule (F5). The schedule appears on the Schedule tab.</li>
+</ul>
+<h3>After that</h3>
+<ul>
+<li>Look at the schedule by day, by course, by classroom or by student.</li>
+<li>Use File &gt; Export Schedule to save the schedule as CSV files that open in Excel.</li>
+<li>If the data changes, edit it on the Data tab or import the corrected file again, then press Generate Schedule again.</li>
+</ul>
+<h3>Keyboard shortcuts</h3>
+<ul>
+<li>F1 opens this manual, F5 generates the schedule, F6 validates the schedule.</li>
+<li>Ctrl+O imports a folder, Ctrl+Shift+O imports files, Ctrl+S saves the data files, Ctrl+E exports the schedule.</li>
+<li>You can also drag files or a folder from Windows Explorer and drop them on the window.</li>
+</ul>
+<h2 id="importing-data">Importing data</h2>
+<h3>What is needed</h3>
+<ul>
+<li>Mandatory: the classroom file and the attendance list file. The scheduler cannot work without them.</li>
+<li>Optional: the course list and the student list. Courses and students are also created automatically from the attendance lists.</li>
+</ul>
+<h3>Ways to import</h3>
+<ul>
+<li>File &gt; Import Folder: imports every .csv and .txt file of a folder. This is the easiest way.</li>
+<li>File &gt; Import Files: choose one or more files; the kind of each file is detected automatically.</li>
+<li>File &gt; Import Single File As: use this when a file is not recognised and you want to say yourself what it contains.</li>
+<li>Drag and drop: drop files or a folder on the window.</li>
+</ul>
+<h3>Importing again</h3>
+<p>Importing a file replaces the corresponding part of the data: importing a new classroom file replaces all classrooms, importing a new attendance file replaces all attendance lists. So to correct something you can edit the file and simply import it again.</p>
+<h3>Warnings</h3>
+<p>The import never stops because of a bad line. Lines that cannot be understood are skipped and listed in a warning window with their line numbers, so that you can correct the file.</p>
+<h2 id="file-formats">File formats</h2>
+<p>All files are plain text files (.csv or .txt). The first line may be a title line; it is ignored. Empty lines are ignored. The separator may be a semicolon, a comma or a tab.</p>
+<h3>Classrooms and capacities</h3>
+<p>One classroom per line: the name, a separator, the number of seats.</p>
+<pre>
+ALL OF THE CLASSROOMS; AND THEIR CAPACITIES IN THE SYSTEM
+Classroom_01;40
+Classroom_02;40
+</pre>
+<h3>Attendance lists</h3>
+<p>For every course: a line with the course code, then a line with the student IDs in square brackets, then an empty line.</p>
+<pre>
+CourseCode_01
+[&#x27;Std_ID_170&#x27;, &#x27;Std_ID_077&#x27;, &#x27;Std_ID_097&#x27;]
+</pre>
+<pre>
+CourseCode_02
+[&#x27;Std_ID_238&#x27;, &#x27;Std_ID_132&#x27;]
+</pre>
+<p>A one-line form is accepted too:</p>
+<pre>
+CourseCode_03;Std_ID_001;Std_ID_002;Std_ID_003
+</pre>
+<h3>Course list</h3>
+<p>One course code per line.</p>
+<pre>
+ALL OF THE COURSES IN THE SYSTEM
+CourseCode_01
+CourseCode_02
+</pre>
+<h3>Student list</h3>
+<p>One student ID per line.</p>
+<pre>
+ALL OF THE STUDENTS IN THE SYSTEM
+Std_ID_001
+Std_ID_002
+</pre>
+<h3>Rules for names</h3>
+<p>Course codes and student IDs must not contain spaces, commas or semicolons.</p>
+<h2 id="editing-data">Editing data</h2>
+<p>You do not have to type the data in by hand, but you can correct it inside the program on the Data tab.</p>
+<h3>Courses and attendance lists</h3>
+<ul>
+<li>Add Course creates an empty course; Rename and Delete work on the selected course.</li>
+<li>Select a course to see its attendance list on the right.</li>
+<li>Add Students adds one or more student IDs (separated by commas) to the selected course. Unknown students are created.</li>
+<li>Remove Selected takes the selected students off the attendance list. Hold Ctrl or Shift to select several.</li>
+</ul>
+<h3>Classrooms</h3>
+<ul>
+<li>Add Classroom, Edit and Delete. Double-click a classroom to edit its name or capacity.</li>
+</ul>
+<h3>Students</h3>
+<ul>
+<li>Add Student creates students; Delete removes the selected students from the system and from every attendance list.</li>
+<li>The filter box searches by student ID or by course code.</li>
+</ul>
+<h3>Saving your changes</h3>
+<p>File &gt; Save Data Files writes the current data into a folder, in the same format as the import files. Import that folder later to continue with the edited data.</p>
+<p>After any change the Schedule tab shows a yellow note: the schedule is out of date and should be generated again.</p>
+<h2 id="settings">Settings</h2>
+<h3>Exam interval</h3>
+<ul>
+<li>Number of days: how many days the exam interval has.</li>
+<li>Exam slots per day: how many exams can take place one after the other on a day.</li>
+</ul>
+<h3>Calendar and times</h3>
+<p>These values are only used for the labels of the schedule; they do not change which exams fit.</p>
+<ul>
+<li>First day of the exams: optional. When it is set, the schedule shows real dates instead of only &quot;Day 1, Day 2&quot;.</li>
+<li>Skip Saturdays and Sundays: weekend days are left out of the interval.</li>
+<li>First exam starts at, Exam duration and Break between slots: the clock times of the slots are calculated from these.</li>
+</ul>
+<h3>Optimisation</h3>
+<ul>
+<li>Spread exams evenly over the interval: every day gets a similar number of exams.</li>
+<li>Finish in the minimum number of days: the exams are packed into as few days as possible and the last days stay free.</li>
+<li>Crowded days at the beginning / at the end: the days with the most exam-takers come first or last.</li>
+<li>Use as few classrooms as possible: each exam gets the smallest classroom that fits.</li>
+<li>Balance classroom usage: the exams are distributed over all classrooms.</li>
+</ul>
+<p>The settings are remembered the next time the program starts.</p>
+<h2 id="rules-and-constraints">Rules and constraints</h2>
+<p>Every schedule produced by the program respects these rules. They cannot be switched off.</p>
+<h3>Rules for students</h3>
+<ul>
+<li>A student never has two exams at the same time.</li>
+<li>A student never has exams in two consecutive slots of a day. There is always at least one free slot in between. The last slot of a day and the first slot of the next day do not count as consecutive.</li>
+<li>A student never has more than 2 exams on the same day.</li>
+</ul>
+<h3>Rules for classrooms</h3>
+<ul>
+<li>A classroom hosts only one exam in a slot.</li>
+<li>A classroom never gets more students than it has seats.</li>
+<li>A course with more students than the largest free classroom is split over several classrooms. The By Course view shows which student sits in which classroom.</li>
+</ul>
+<h3>Checking a schedule</h3>
+<p>Schedule &gt; Validate Schedule (F6) checks the current schedule against all rules again, independently of the scheduler, and lists every problem it finds.</p>
+<h2 id="when-there-is-no-solution">When there is no solution</h2>
+<p>Sometimes the exams do not fit into the interval. Example: with the sample data, 5 days of 4 slots are not enough, because all 20 courses share students with each other; each exam needs its own slot with a free slot in between, so only 2 exams fit into a day and 10 days are needed.</p>
+<h3>What the program does</h3>
+<ul>
+<li>It never breaks a rule to make the exams fit.</li>
+<li>It tells you that there is no solution and, when it can, why.</li>
+<li>It shows a partial schedule with as many exams as possible and lists the courses that are missing.</li>
+<li>It proposes the smallest number of days (and, when possible, of slots per day) with which all exams fit.</li>
+</ul>
+<h3>What you can do</h3>
+<ul>
+<li>Press &quot;Extend to N days and generate again&quot; on the red banner. This is the recommended way.</li>
+<li>Or press &quot;Use N slots per day and generate again&quot;, when longer days are acceptable.</li>
+<li>Or change the interval yourself on the Settings tab.</li>
+<li>If a course has more students than all classrooms together, add classrooms or raise capacities on the Data tab.</li>
+</ul>
+<h2 id="viewing-the-schedule">Viewing the schedule</h2>
+<p>The Schedule tab has four views.</p>
+<h3>By Day</h3>
+<p>A timetable with one row per day and one column per slot. Each card is an exam: course, classroom(s), number of students. Click a card to see the students of that exam.</p>
+<h3>By Course</h3>
+<p>One line per course with its day, slot, time and classroom(s). Select a course to see the seating: which student sits in which classroom. Courses that could not be scheduled are marked &quot;(not scheduled)&quot;.</p>
+<h3>By Classroom</h3>
+<p>Choose a classroom on the left to see all exams that take place in it, in time order. The number in brackets is the number of exams in that classroom.</p>
+<h3>By Student</h3>
+<p>Choose a student on the left, or type part of the ID into the search box, to see the personal exam schedule with day, time, course and classroom.</p>
+<p>Click a column title to sort a table by that column.</p>
+<h2 id="exporting">Exporting</h2>
+<h3>Schedule</h3>
+<p>File &gt; Export Schedule saves four CSV files into a folder you choose:</p>
+<ul>
+<li>schedule_by_day.csv - all exams in time order</li>
+<li>schedule_by_course.csv - one line per course</li>
+<li>schedule_by_classroom.csv - the exams of every classroom</li>
+<li>schedule_by_student.csv - the personal schedule of every student</li>
+</ul>
+<p>The files use a semicolon as separator and open directly in Excel.</p>
+<h3>Data</h3>
+<p>File &gt; Save Data Files saves the classrooms, courses, students and attendance lists in the import format.</p>
+<h2 id="about">About</h2>
+<p>Exam Scheduler 1.0.0</p>
+<p>Desktop application for the Student Affairs office. It runs on Windows (and on macOS and Linux) and needs no internet connection and no database: all data comes from the files you import.</p>
+<p>SE 302 - Principles of Software Engineering, term project.</p>
+<p>Team: Serkan, Pelin, Sude, Zeynep, Duru.</p>
+<h2 id="screenshots">Screenshots</h2>
+<figure><img src="screenshots/1_data.png" alt="Data tab with the imported sample data"><figcaption>Data tab with the imported sample data</figcaption></figure>
+<figure><img src="screenshots/2_settings.png" alt="Settings tab"><figcaption>Settings tab</figcaption></figure>
+<figure><img src="screenshots/3_no_solution.png" alt="The program explains why the exams do not fit and proposes a longer interval"><figcaption>The program explains why the exams do not fit and proposes a longer interval</figcaption></figure>
+<figure><img src="screenshots/4_schedule_by_day.png" alt="Schedule by day"><figcaption>Schedule by day</figcaption></figure>
+<figure><img src="screenshots/5_schedule_by_course.png" alt="Schedule by course"><figcaption>Schedule by course</figcaption></figure>
+<figure><img src="screenshots/6_schedule_by_student.png" alt="Schedule by student"><figcaption>Schedule by student</figcaption></figure>
+</body></html>
